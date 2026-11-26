@@ -12,14 +12,14 @@ import org.apache.ibatis.annotations.Select;
 public interface UserStatsDao extends BaseMapper<UserStats> {
     @Select("" +
         " select" +
-        "     users.*," +
-        "     user_stats.game_type 'userStats.gameType'," +
-        "     user_stats.play_count 'userStats.playCount'," +
-        "     user_stats.win_count 'userStats.winCount'," +
-        "     user_stats.lose_count 'userStats.loseCount'," +
-        "     user_stats.draw_count 'userStats.drawCount'" +
-        " from users" +
-        " inner join user_stats on(users.id=user_stats.user_id)" +
+        "     u.*," +
+        "     s.game_type as \"userStats.gameType\"," +
+        "     s.play_count as \"userStats.playCount\"," +
+        "     s.win_count as \"userStats.winCount\"," +
+        "     s.lose_count as \"userStats.loseCount\"," +
+        "     s.draw_count as \"userStats.drawCount\"" +
+        " from users u" +
+        " inner join user_stats s on(u.id=s.user_id)" +
         " ${ew.customSqlSegment}")
     IPage<SearchUserInfo> searchRankingUsers(DaoPageParam pageParam, @Param(Constants.WRAPPER) QueryWrapper wrapper);
 }
